@@ -322,7 +322,7 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
     <div class="ctl">
      <div class="ctl-head"><span class="ctl-name">Цена завода в России <span class="tag">ждём прайс</span></span><span class="ctl-val" id="buyVal">—</span></div>
      <input type="range" id="buy" min="30" max="1500" step="5" aria-label="Цена завода, рублей за кг">
-     <div class="ctl-hint">Ориентир: открытых оптовых цен по этим позициям за 2026 год нет. Подставьте прайс завода.</div>
+     <div class="ctl-hint">Опт в России, ноябрь 2026: хвосты 445 ₽, рубец мороженый 200 ₽, суповые кости 45 ₽, тонкий край 950 ₽, вырезка 1 450 ₽ (<a href="https://meatinfo.ru/all/trade/meat/govyadina/subprodukti">meatinfo</a>). Это цены оптовиков с НДС, прайс завода на экспорт может быть ниже.</div>
     </div>
     <div class="ctl">
      <div class="ctl-head"><span class="ctl-name">Цена продажи импортёру, CFR Манила</span><span class="ctl-val" id="cfrVal">—</span></div>
@@ -332,7 +332,7 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
     <div class="ctl">
      <div class="ctl-head"><span class="ctl-name">Доставка от завода до Манилы</span><span class="ctl-val" id="frVal">—</span></div>
      <input type="range" id="fr" min="3000" max="10000" step="250" aria-label="Доставка, долларов за контейнер">
-     <div class="ctl-hint">Ж/д до Владивостока и море, рефконтейнер 40 футов. Ставку запросить у FESCO.</div>
+     <div class="ctl-hint">Ж/д до Владивостока, морем до Шанхая и фидером в Манилу, рефконтейнер 40 футов. FESCO ставки не публикует, $6 000 — ориентир.</div>
     </div>
     <div class="ctl">
      <div class="ctl-head"><span class="ctl-name">Доля партнёров в Маниле</span><span class="ctl-val" id="prVal">—</span></div>
@@ -430,7 +430,7 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
     <li>Рынок: <a href="https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Livestock+and+Products+Annual_Manila_Philippines_RP2026-0022">USDA FAS Manila, 10.09.2026</a> — импорт 288 тыс. т, потребление 461 тыс. т, производство 174 тыс. т. Рост цен — <a href="https://www.da.gov.ph/wp-content/uploads/2026/11/Daily-Price-Index-November-5-2026.pdf">DA, 05.11.2026 к 05.11.2025</a>.</li>
     <li>Стейки: Австралия, зерновой откорм, с завода (Argus, август 2026): вырезка A$39,8, тонкий край ~A$26,4 за кг. США, Choice, опт (USDA, 30.10.2026): вырезка $36,3, тонкий край $20,0. Розница Манилы: тонкий край USDA ₱2 285, вырезка ₱1 261–2 449 (ноябрь 2026).</li>
     <li>Субпродукты: Бразилия на Филиппины, январь–сентябрь 2026 (FOB) — $2,36; хвосты в Малайзию и Индонезию (халяль) — $4,36; Австралия, рубец в Филиппины — $2,22 CIF. Розница Манилы: импортный рубец ₱200–240 (DA), хвосты ₱457–804, суповые кости ₱176.</li>
-    <li>Цена завода и доставка — ориентиры: открытых оптовых цен по позициям за 2026 год нет, ставки FESCO не публикуются.</li>
+    <li>Цена закупки — оптовые объявления <a href="https://meatinfo.ru/all/trade/meat/govyadina/subprodukti">meatinfo.ru</a>, 26.10–18.11.2026: хвосты 445 ₽ (Подмосковье), рубец мытый мороженый 200 ₽ (Воронеж), суповой набор 45 ₽, тонкий край 950 ₽, вырезка 1 450 ₽ за кг. Сборный — среднее хвостов, рубца и костей. Доставка — ориентир: FESCO возит рефы на Филиппины через Шанхай, ставки не публикует (<a href="https://www.fesco.ru/ru/press-center/news/fesco-naladila-perevozki-rossiyskoy-svininy-na-filippiny/">FESCO</a>).</li>
     <li>Оборот: аккредитив — деньги через ~1,5 мес. после закупки, по прибытии — ~2,5, отсрочка — ~3,5. Вернувшиеся вложения сразу идут в следующую отгрузку, прибыль выводится и в оборот не добавляется; неполный контейнер — от 10 т. Курс: $1 = 82,5 ₽ (ЦБ, 11.11.2026) = ₱63,0. Квартира — <a href="https://daniilglushko.github.io/entity-budget-asia/">«Компания в Азии»</a>.</li>
     <li>Компания в Гонконге: открыть 82–165 тыс. ₽, обслуживание 205–410 тыс. ₽ в год (секретарь, бухгалтерия, аудит) — <a href="https://daniilglushko.github.io/entity-budget-asia/">«Компания в Азии»</a>. В расчёт не входит.</li>
    </ul>
@@ -445,17 +445,17 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
   const CYCLE = { lc: 1.5, arr: 2.5, def: 3.5 };
   const PAYNAME = { lc: "через ~1,5 мес.", arr: "через ~2,5 мес.", def: "через ~3,5 мес." };
   const PRESETS = [
-    { id: "mix", name: "Сборный", gen: "", sub: "хвосты, рубец, кости", buy: 170, cfr: 2.95, duty: 0.07, retail: 291, rsrc: "средняя розница трёх позиций в Маниле, ноябрь 2026" },
+    { id: "mix", name: "Сборный", gen: "", sub: "хвосты, рубец, кости", buy: 230, cfr: 2.95, duty: 0.07, retail: 291, rsrc: "средняя розница трёх позиций в Маниле, ноябрь 2026" },
     { id: "steak", name: "Стейки", gen: "стейков", sub: "тонкий край, рибай, вырезка", buy: 950, cfr: 14, duty: 0.10, retail: 2285, rsrc: "импортный тонкий край USDA в Маниле, ноябрь 2026" },
-    { id: "tail", name: "Хвосты", gen: "хвостов", sub: "каре-каре", buy: 290, cfr: 4.6, duty: 0.07, retail: 457, rsrc: "хвосты у онлайн-мясника 4R, ноябрь 2026" },
-    { id: "tripe", name: "Рубец", gen: "рубца", sub: "кальос", buy: 140, cfr: 2.45, duty: 0.07, retail: 240, rsrc: "импортный рубец в рознице, DA, 2 ноября 2026" },
-    { id: "bones", name: "Кости", gen: "костей", sub: "шейные, суповые", buy: 80, cfr: 1.75, duty: 0.07, retail: 176, rsrc: "суповые кости у онлайн-мясника, ноябрь 2026" },
+    { id: "tail", name: "Хвосты", gen: "хвостов", sub: "каре-каре", buy: 445, cfr: 4.6, duty: 0.07, retail: 457, rsrc: "хвосты у онлайн-мясника 4R, ноябрь 2026" },
+    { id: "tripe", name: "Рубец", gen: "рубца", sub: "кальос", buy: 200, cfr: 2.45, duty: 0.07, retail: 240, rsrc: "импортный рубец в рознице, DA, 2 ноября 2026" },
+    { id: "bones", name: "Кости", gen: "костей", sub: "шейные, суповые", buy: 45, cfr: 1.75, duty: 0.07, retail: 176, rsrc: "суповые кости у онлайн-мясника, ноябрь 2026" },
   ];
   const HINT = {
     steak: "Австралийский зерновой тонкий край уходит с завода по ~$18,8, вырезка — по $28. Мы продаём дешевле них.",
     other: "Бразилия продаёт сюда субпродукты по $2,36 FOB, хвосты в Малайзию и Индонезию — по $4,36.",
   };
-  const D = { b: 10, m: 6, s: 100, p: "mix", buy: 170, cfr: 2.95, fr: 6000, pr: 3, sal: 500, flat: 125, trip: 150, pay: "arr" };
+  const D = { b: 10, m: 6, s: 100, p: "mix", buy: 230, cfr: 2.95, fr: 6000, pr: 3, sal: 500, flat: 125, trip: 150, pay: "arr" };
   const S = Object.assign({}, D);
   const NUM = ["b", "m", "s", "buy", "cfr", "fr", "pr", "sal", "flat", "trip"];
 
@@ -483,7 +483,7 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
         const k = Math.min(CONT_T, (cash - frC) / (1000 * S.buy)) * 1000;
         cash -= frC + k * S.buy; n++; kg += k;
         const r = k * cfrRub, back = r - k * commKg;
-        rev += r; marg += back - frC - k * S.buy; pend.push([t + cyc, frC + k * S.buy]); // в оборот возвращается только вложенное, прибыль выводится
+        rev += r; marg += back - frC - k * S.buy; pend.push([t + cyc, Math.min(frC + k * S.buy, back)]); // в оборот возвращается вложенное (при убытке — сколько пришло), прибыль выводится
       }
     }
     return { n, kg, t: kg / 1000, rev, marg };
@@ -519,7 +519,8 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
 
   const legend = items => items.map(([c, n, , v, sub]) => `<li><span class="sw" style="background:${c}"></span><span class="nm">${n}</span><span class="vv">${v}${sub ? `<small>${sub}</small>` : ""}</span></li>`).join("");
   const bar = (items, total) => items.filter(x => x[2] > 0).map(([c, n, v, t]) => `<div style="width:${v / total * 100}%;background:${c}" title="${n}: ${t}"></div>`).join("");
-  const plus = x => "+" + mln(Math.max(0, x));
+  const plus = x => (x < 0 ? "−" : "+") + mln(Math.abs(x));
+  const net = x => x > 0 ? x * 0.75 : x; // налог 25% только с прибыли
 
   function render() {
     const p = pr(), u = unit(), r = sim(S.b * 1e6, S.m), y = yearAt(S.s), tm = teamM();
@@ -534,15 +535,15 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
     $("bVal").textContent = bTxt + " млн ₽"; $("mVal").textContent = S.m + " мес.";
     $("rVal").textContent = r.n;
     $("margOut").textContent = plus(r.marg);
-    $("yOut").textContent = plus(y.res * 0.75);
+    $("yOut").textContent = plus(net(y.res));
     $("ctrs").innerHTML = Array.from({ length: Math.min(r.n, 40) }, () => '<div class="ctr"></div>').join("") + (r.n > 40 ? `<span class="ctr-more">+${r.n - 40}</span>` : "");
     $("ctrNote").innerHTML = r.n ? `<b>${r.n}</b> ${plural(r.n, "отгрузка", "отгрузки", "отгрузок")} · деньги от импортёра ${PAYNAME[S.pay]} и сразу в следующую` : `Срок короче оборота денег (${PAYNAME[S.pay]}): увеличьте срок`;
-    $("hBack").textContent = mln(S.b * 1e6) + " → " + mln(S.b * 1e6 + Math.max(0, r.marg));
+    $("hBack").textContent = mln(S.b * 1e6) + " → " + mln(S.b * 1e6 + r.marg);
     $("hBackS").textContent = `${fmt(r.t)} т за ${S.m} мес., покупатели заплатят ${mln(r.rev)}`;
     $("hMarg").textContent = plus(r.marg);
     const pT = r.marg - tm * S.m;
     $("hMargS").textContent = `представитель за ${S.m} мес. — ${mln(tm * S.m)}, прибыль теста ${pT >= 0 ? "+" : "−"}${mln(Math.abs(pT))}`;
-    $("hYear").textContent = plus(y.res * 0.75);
+    $("hYear").textContent = plus(net(y.res));
     $("hYearS").textContent = `чистыми · прибыль ${plus(y.res)}, налог 25% · 100 млн остаются в обороте`.replace("100 млн", S.s + " млн");
 
     // Килограмм
@@ -589,11 +590,11 @@ button:focus-visible, input:focus-visible, [role=button]:focus-visible { outline
     $("yRev").textContent = mln(y.rev);
     $("yTeam").textContent = mln(y.team);
     $("yTeamS").textContent = `${fmt(y.team / y.rev * 100, 1)}% выручки`;
-    $("yRes").textContent = plus(y.res * 0.75);
+    $("yRes").textContent = plus(net(y.res));
     $("yResS").textContent = `прибыль ${plus(y.res)} минус налог 25%`;
     $("tbl").innerHTML = [50, 100, 150, 200, 300].map(b => {
       const x = yearAt(b);
-      return `<tr data-s="${b}" class="${b === S.s ? "sel" : ""}"><td>${b} млн ₽</td><td class="hit">${plus(x.res * 0.75)}</td><td>${x.n}</td><td>${fmt(x.t)}</td><td>${fmt(x.share * 100, 1)}%</td></tr>`;
+      return `<tr data-s="${b}" class="${b === S.s ? "sel" : ""}"><td>${b} млн ₽</td><td class="hit">${plus(net(x.res))}</td><td>${x.n}</td><td>${fmt(x.t)}</td><td>${fmt(x.share * 100, 1)}%</td></tr>`;
     }).join("");
     document.querySelectorAll("#tbl tr").forEach(tr => tr.onclick = () => { S.s = +tr.dataset.s; sync(); });
 
